@@ -1,6 +1,6 @@
 # CraftBot 2 filament monitor
 
-Keep printing from the CraftBot’s USB stick. A Raspberry Pi watches the filament and asks the printer to pause if the spool runs out or the filament stops moving during extrusion. Clear the problem, prime if needed and tap **Play** on the CraftBot.
+This project is complete filament monitoring system for Craftbot+ and Craftbot2 printers utilizing a BigTreeTech SFS v2.1 filament monitor and a Rasberry Pi. A Raspberry Pi watches the filament and asks the printer to pause if the spool runs out or the filament stops moving during extrusion. The user can then clear the problem, prime if needed, and manually continue on the CraftBot.
 
 [Build the mount](mount/README.md) · [Wire the sensor](docs/wiring.md) · [Install on the Pi](docs/setup.md) · [Use the monitor](docs/operation.md) · [Test results](docs/validation.md)
 
@@ -22,7 +22,7 @@ The filament feeds up from the spool through the stock guide and sensor, then fo
 | Mount | [Printable sleeve](mount/Sleeve.stl), three M3 screws, the stock arm, guide and nut |
 | Connections | USB stick in the CraftBot, separate USB data cable to the Pi, 3.3 V sensor wiring |
 
-The Pi reads temperature and position over the cable. The CraftBot reads the print file locally. This keeps the toolpath off the serial link, which gave us a smoother bow on the same test print. **Leave OctoPrint disconnected** so only the monitor owns the port. No OctoPrint plug-in, slicer script or printer firmware change is required.
+The Pi reads temperature and position over the cable. The CraftBot reads the print file locally. 
 
 ## Build and check
 
@@ -33,14 +33,14 @@ The sleeve fits over the factory steel arm without drilling. The short blue tube
 1. **Measure first.** Compare the [arm and insert dimensions](mount/README.md) or print the [sleeve fit check](mount/Sleeve-fit.stl) and [insert gauge](mount/Insert-gauge.stl). The [editable design](mount/Sleeve.sculta) is included.
 2. **Wire with power disconnected.** Follow the [pin diagram and hand-feed test](docs/wiring.md). Verify the two signal wires on your own harness.
 3. **Follow the [setup guide](docs/setup.md).** It includes an optional [cold motion test](examples/README.md) and a first installation in observation mode. Enable automatic pauses only after checking the readings.
-4. **Print normally from the stick.** Use the [operating guide](docs/operation.md) to confirm tracking, change modes or recover from a pause.
+4. **Print normally from the USB stick.** Use the [operating guide](docs/operation.md) to confirm tracking, change modes or recover from a pause.
 
 > [!WARNING]
 > Stay at the printer. A jam can stop extrusion before the Pi detects it. Pause locally if filament pulls tight or the feeder struggles. Heaters may remain hot while parked. The Pi never resumes a print.
 
 ## What we tried
 
-On a supervised PLA print, the monitor paused for **a real runout, a simulated jam and an actual crossed loop on the spool**. A separate manual pause caused no extra pause. We also checked startup after a Pi reboot and reconnection after cycling the printer’s power. See the [measurements and limitations](docs/validation.md).
+On a supervised PLA print, the monitor paused for **a real runout, a simulated jam and an actual crossed loop on the spool**. A separate manual pause caused no extra pause. Checked startup after a Pi reboot and reconnection after cycling the printer’s power. See the [measurements and limitations](docs/validation.md).
 
 The software checks for the specific board, USB device and firmware above. Multiple printers, other Pi models and TPU still need testing. The new installer and terminal test have been checked offline. The four service files match the ones used in the physical trial.
 
