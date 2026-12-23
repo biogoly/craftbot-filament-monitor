@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.service text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+*.txt text eol=lf
+*.sculta text eol=lf
+*.gcode -text !eol whitespace=cr-at-eol linguist-generated=true
+*.stl binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.jpeg binary

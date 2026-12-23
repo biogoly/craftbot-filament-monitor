@@ -1,0 +1,18 @@
+units("mm")
+# Metal reference only. Length, width, thickness and diameters measured by owner.
+# The owner measured 40 mm between hole centers. Equal offsets from the two ends are assumed.
+length = 60.0
+width = 20.0
+thickness = 1.7
+pitch = 40.0
+guide_from_tip = (length-pitch)/2
+guide_d = 5.0
+screw_d = 3.0
+_r = width/2
+_x = _r-guide_from_tip
+_rear = length-_r-guide_from_tip
+_flat = box(length-width,width,thickness,at=((_x+_rear)/2,0,-thickness/2))
+_caps = cyl(_r,thickness,segs=96,z0=-thickness)
+_arm = _flat | add(_caps,at=(_x,0,0)) | add(_caps,at=(_rear,0,0))
+arm = _arm | cut(cyl(guide_d/2,thickness+2,segs=64,z0=-thickness-1))
+  | cut(cyl(screw_d/2,thickness+2,segs=64,z0=-thickness-1),at=(pitch,0,0)) | color(0.23,0.26,0.3)

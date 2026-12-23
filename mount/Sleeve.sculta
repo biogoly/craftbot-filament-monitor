@@ -1,0 +1,60 @@
+units("mm")
+# CraftBot 2 steel arm and BIGTREETECH SFS v2.1 rear insert mount.
+# X toward cabinet, Y toward back of sensor, Z up. Zero on top of steel at guide axis.
+# For the printed orientation the back plate is on the bed.
+arm_w = 20.0
+arm_t = 1.7
+end_offset = 10.0    # equal end margins on 60 mm steel with a 40 mm hole pitch
+travel = 17.0        # underside wall extends this far toward cabinet
+play_w = 0.6         # total across width
+play_t = 0.5         # total across thickness
+skin = 2.5
+guide_od = 9.5       # measured original black guide
+guide_height = 12.0  # height above steel
+hole = guide_od+0.8  # total printed clearance, 0.4 per side
+access = 17.0        # access underneath for nut and tool
+pitch_x = 25.0       # measured insert spacing across the back
+pitch_z = 12.0
+insert_mid_x = 0.0   # shift from filament axis toward cabinet
+back_dist = 16.0     # measured perpendicular distance, flat rear face to tube axis
+plate = 3.2          # check actual screw projection through the plate before installation
+screw_d = 3.6        # M3 clearance. Supplied screw measures 9 mm including the cap.
+extra_x = 1.8        # extra length of full mount slots
+row_mid = 59.0       # height of midpoint between screw rows above steel
+base_h = 5.0
+gap = arm_t+play_t
+slot_w = arm_w+play_w
+front = slot_w/2+skin
+rear = back_dist+plate
+depth = rear+front
+dy = (rear-front)/2
+left = end_offset+0.35+skin
+under = gap+skin
+hx = pitch_x/2
+hz = pitch_z/2
+high = row_mid+hz
+low = row_mid-hz
+r = screw_d/2
+# GAUGE
+# Seen from behind with cable right, the pair of holes is on the left.
+def bore(x,z,elong) = (box(elong,plate+2,screw_d) | add(cyl(r,plate+2,segs=48,axis=y,at=(-elong/2,0,0))) | add(cyl(r,plate+2,segs=48,axis=y,at=(elong/2,0,0)))) | move(x+insert_mid_x,back_dist+plate/2,z)
+# STEEL SHOE
+_toe = box(left+travel,depth,under+1) | bevel(vertical,1.45,segs=5) | move((travel-left)/2,dy,(1-under)/2)
+_deck = box(36,depth,base_h) | bevel(vertical,1.6,segs=6) | move(0,dy,base_h/2)
+_pass = box(end_offset+0.35+travel+3,slot_w,gap,at=((travel+3-end_offset-0.35)/2,0,-gap/2))
+_shoe = _toe | add(_deck) | cut(_pass)
+  | cut(cyl(hole/2,base_h+2,segs=96,z0=-1))
+  | cut(cyl(access/2,under+1,segs=96,z0=-under-1))
+# END OF FOOT
+# Back plate with a window below the screw pattern. Outer edges stay clear of the case screw.
+_profile = [(-16,1),(16,1),(16,7),(14.5,14),(14.5,low-11),(18,low-6),(18,high+2),(15,high+5),(-15,high+5),(-18,high+2),(-18,low-6),(-14.5,low-11),(-14.5,14),(-16,7)]
+_web = extrude2d(_profile,0,plate) | rot(90,0,0) | move(0,rear,0)
+_window = extrude2d([(-6,11),(6,11),(8,13),(8,low-10),(5,low-7),(-5,low-7),(-8,low-10),(-8,13)],-1,plate+1) | rot(90,0,0) | move(0,rear,0)
+_back = _web | cut(_window)
+ | cut(bore(hx,high,extra_x)) | cut(bore(-hx,high,extra_x)) | cut(bore(hx,low,extra_x))
+# Pair of gussets. Their slopes face upward as the back plate prints.
+_gusset = extrude2d([(back_dist-16,base_h-1),(back_dist+1,base_h-1),(back_dist+1,base_h+16)],9.75,13.75) | rot(90,0,90)
+_brace = _gusset | mirror(x)
+_saddle = _shoe | add(_back) | add(_brace)
+# PRINT
+cradle = _saddle | rot(-90,0,0) | move(0,0,rear) | color(0.02,0.53,0.57)

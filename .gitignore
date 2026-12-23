@@ -1,0 +1,19 @@
+# Generated locally, including the USB serial and runtime state
+station.json
+status.json
+cb2-watchdog-status.json
+mode
+*.new-*
+*.log
+*.log.*
+*.pem
+*.key
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+desktop.ini
