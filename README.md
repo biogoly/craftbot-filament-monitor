@@ -1,6 +1,6 @@
 # CraftBot 2 filament monitor
 
-This project is complete filament monitoring system for Craftbot+ and Craftbot2 printers utilizing a BigTreeTech SFS v2.1 filament monitor and a Rasberry Pi. A Raspberry Pi watches the filament and asks the printer to pause if the spool runs out or the filament stops moving during extrusion. The user can then clear the problem, prime if needed, and manually continue on the CraftBot.
+This project is a complete filament monitoring system for Craftbot+ and Craftbot2 printers utilizing a BigTreeTech SFS v2.1 filament monitor and a Rasberry Pi. A Raspberry Pi watches the filament and asks the printer to pause if the spool runs out or the filament stops moving during extrusion. An alert notification is sent to the user immediantly. The user can then clear the problem, prime if needed, and manually continue on the CraftBot.
 
 [Build the mount](mount/README.md) · [Wire the sensor](docs/wiring.md) · [Install on the Pi](docs/setup.md) · [Use the monitor](docs/operation.md) · [Email or SMS alerts](docs/alerts.md) · [Test results](docs/validation.md)
 
