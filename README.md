@@ -4,9 +4,13 @@ Keep printing from the CraftBot’s USB stick. A Raspberry Pi watches the filame
 
 [Build the mount](mount/README.md) · [Wire the sensor](docs/wiring.md) · [Install on the Pi](docs/setup.md) · [Use the monitor](docs/operation.md) · [Test results](docs/validation.md)
 
-![The printed sleeve in teal holds the filament sensor directly above the CraftBot’s original guide. The front and rear views show the filament path and mounting screws.](mount/Mount-guide.png)
+<p align="center">
+  <a href="photos/IMG_0987.jpeg"><img src="photos/IMG_0987.jpeg" width="32%" alt="Purple filament feeds from the spool through the sensor and follows the clear tube to the CraftBot extruder."></a>
+  <a href="photos/IMG_0988.jpeg"><img src="photos/IMG_0988.jpeg" width="32%" alt="Front view of the BIGTREETECH sensor aligned with the factory guide on the printed sleeve."></a>
+  <a href="photos/IMG_0989.jpeg"><img src="photos/IMG_0989.jpeg" width="32%" alt="Side view of the sensor connector, cable routing and sleeve on the original steel arm."></a>
+</p>
 
-The sleeve fits over the factory steel arm without drilling. The short blue tube between guide and sensor is optional. The tested build left a small open gap there.
+The filament feeds up from the spool through the stock guide and sensor, then follows the clear tube to the extruder. Select a photo for a closer look.
 
 ## What you need
 
@@ -21,6 +25,10 @@ The sleeve fits over the factory steel arm without drilling. The short blue tube
 The Pi reads temperature and position over the cable. The CraftBot reads the print file locally. This keeps the toolpath off the serial link, which gave us a smoother bow on the same test print. **Leave OctoPrint disconnected** so only the monitor owns the port. No OctoPrint plug-in, slicer script or printer firmware change is required.
 
 ## Build and check
+
+![The printed sleeve in teal holds the filament sensor directly above the CraftBot’s original guide. The front and rear views show the filament path and mounting screws.](mount/Mount-guide.png)
+
+The sleeve fits over the factory steel arm without drilling. The short blue tube between guide and sensor is optional. The tested build left a small open gap there.
 
 1. **Measure first.** Compare the [arm and insert dimensions](mount/README.md) or print the [sleeve fit check](mount/Sleeve-fit.stl) and [insert gauge](mount/Insert-gauge.stl). The [editable design](mount/Sleeve.sculta) is included.
 2. **Wire with power disconnected.** Follow the [pin diagram and hand-feed test](docs/wiring.md). Verify the two signal wires on your own harness.
@@ -40,7 +48,7 @@ The software checks for the specific board, USB device and firmware above. Multi
 
 - [Monitor, installer and systemd unit](monitor/) · [Offline tests](tests/)
 - [Assembly model](mount/Assembly-reference.glb) · [Mount and print settings](mount/) · [Wiring diagram](docs/wiring.svg)
-- [Build photos and contribution notes](photos/README.md) · [Report an issue](https://github.com/biogoly/craftbot-filament-monitor/issues)
+- [Build photos and contribution notes](photos/) · [Report an issue](https://github.com/biogoly/craftbot-filament-monitor/issues)
 
 This is an independent community project. Please omit serial numbers, station files, credentials and private logs from issues.
 
