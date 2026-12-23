@@ -38,7 +38,7 @@ The sleeve fits over the factory steel arm without drilling. The short blue tube
 > [!WARNING]
 > Stay at the printer. A jam can stop extrusion before the Pi detects it. Pause locally if filament pulls tight or the feeder struggles. Heaters may remain hot while parked. The Pi never resumes a print.
 
-## What we tried
+## Testing and trials
 
 On a supervised PLA print, the monitor paused for **a real runout, a simulated jam and an actual crossed loop on the spool**. A separate manual pause caused no extra pause. Checked startup after a Pi reboot and reconnection after cycling the printer’s power. See the [measurements and limitations](docs/validation.md).
 
