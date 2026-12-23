@@ -1,5 +1,6 @@
 # Generated locally, including the USB serial and runtime state
 station.json
+delivery.json
 status.json
 cb2-watchdog-status.json
 mode

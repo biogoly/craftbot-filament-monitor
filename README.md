@@ -2,7 +2,7 @@
 
 This project is complete filament monitoring system for Craftbot+ and Craftbot2 printers utilizing a BigTreeTech SFS v2.1 filament monitor and a Rasberry Pi. A Raspberry Pi watches the filament and asks the printer to pause if the spool runs out or the filament stops moving during extrusion. The user can then clear the problem, prime if needed, and manually continue on the CraftBot.
 
-[Build the mount](mount/README.md) · [Wire the sensor](docs/wiring.md) · [Install on the Pi](docs/setup.md) · [Use the monitor](docs/operation.md) · [Test results](docs/validation.md)
+[Build the mount](mount/README.md) · [Wire the sensor](docs/wiring.md) · [Install on the Pi](docs/setup.md) · [Use the monitor](docs/operation.md) · [Email or SMS alerts](docs/alerts.md) · [Test results](docs/validation.md)
 
 <p align="center">
   <a href="photos/IMG_0987.jpeg"><img src="photos/IMG_0987.jpeg" width="32%" alt="Purple filament feeds from the spool through the sensor and follows the clear tube to the CraftBot extruder."></a>
@@ -34,6 +34,7 @@ The sleeve fits over the factory steel arm without drilling. The short blue tube
 2. **Wire with power disconnected.** Follow the [pin diagram and hand-feed test](docs/wiring.md). Verify the two signal wires on your own harness.
 3. **Follow the [setup guide](docs/setup.md).** It includes an optional [cold motion test](examples/README.md) and a first installation in observation mode. Enable automatic pauses only after checking the readings.
 4. **Print normally from the USB stick.** Use the [operating guide](docs/operation.md) to confirm tracking, change modes or recover from a pause.
+5. **Optional — [set up email or SMS alerts](docs/alerts.md).** A separate service on the Pi tells you which printer reported a jam or runout and whether the printer acknowledged the pause. The monitor keeps working if the network goes down.
 
 > [!WARNING]
 > Stay at the printer. A jam can stop extrusion before the Pi detects it. Pause locally if filament pulls tight or the feeder struggles. Heaters may remain hot while parked. The Pi never resumes a print.
