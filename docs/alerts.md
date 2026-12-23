@@ -19,9 +19,24 @@ Each alert includes your printer label, UTC time and whether the pause was ackno
 
 ## Choose one delivery method
 
-**Email** works with an SMTP account that accepts password-based authentication over TLS. Use an app-specific password where available. Gmail defaults to `smtp.gmail.com` on port 465. You can send to the same mailbox. See [Google’s app password instructions](https://support.google.com/accounts/answer/185833) for eligibility and the two-step verification requirement. For other providers, use their SMTP server with port 465 (TLS) or 587 (STARTTLS). Providers requiring OAuth only need another delivery method.
+### Gmail
 
-**SMS** uses a [Twilio messaging account](https://www.twilio.com/docs/messaging/api/message-resource) and can incur charges, including for a test. Have the Account SID, [API key SID and secret](https://www.twilio.com/docs/usage/requests-to-twilio), SMS-capable sender number and a permitted recipient ready. Enter numbers with their country code, starting with `+`. Provider restrictions still apply.
+The **sender** is the account the Pi uses to send alerts. The **recipient** is the inbox you check. You can use a dedicated sender for the printers and your usual email as the recipient, or use one account for both.
+
+1. Sign into the **sending account** in a browser and turn on [2-Step Verification](https://myaccount.google.com/signinoptions/two-step-verification).
+2. Open [App passwords](https://myaccount.google.com/apppasswords). Check the account icon, enter `CraftBot` as the app name and select **Create**. If this option is unavailable, check [Google’s eligibility requirements](https://support.google.com/accounts/answer/185833).
+3. Google shows a **16-character code**, usually in four groups. Keep it private. At the Pi’s hidden password prompt, enter this code. Spaces are fine. Nothing appears as you type. **Never enter your regular Google sign-in password.**
+4. Use `smtp.gmail.com` and port `465`. The login is the full sending address. If you change your Google account password, generate a replacement app password and [update the Pi](#change-or-disable-alerts).
+
+### Other email providers
+
+Use an account that supports password-based SMTP over TLS. Use an app-specific password where available and the provider’s server on port 465 (TLS) or 587 (STARTTLS). This add-on cannot sign in to an OAuth-only provider.
+
+### SMS
+
+Text alerts use a [Twilio messaging account](https://www.twilio.com/docs/messaging/api/message-resource) and can incur charges, including for a test. Have the Account SID, [API key SID and secret](https://www.twilio.com/docs/usage/requests-to-twilio), SMS-capable sender number and a permitted recipient ready. Enter numbers with their country code, starting with `+`. Provider restrictions still apply.
+
+### Private settings
 
 Keep the app password or API key secret out of chat, shell arguments, screenshots and Git. Enter it only at the hidden prompt. The Pi stores it in plain text in `~/.config/cb2-alerts/delivery.json`, accessible to that account and system administrators. The directory is mode 700 and the file mode 600. Use a dedicated credential you can revoke. The provider receives your delivery addresses and message. The listener sends no printer serial number or raw journal lines.
 
